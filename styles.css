@@ -1,0 +1,63 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.flex-container {
+	display: flex;
+}
+
+header {
+	justify-content: center;
+}
+
+header h1 {
+	width: fit-content;
+}
+
+html {
+	background-color: rgb(73, 73, 73);
+	color: white;
+}
+
+.main-container {
+	margin: 20px;
+	padding: 20px;
+	background-color: rgb(126, 126, 126);
+	justify-content: space-around;
+}
+
+.desc {
+	width: 40%;
+	background-color: rgb(29, 29, 29);
+	padding: 20px;
+}
+
+.meme {
+	width: 40%;
+	background-color: rgb(29, 29, 29);
+	justify-content: space-around;
+	align-items: center;
+	flex-direction: column;
+}
+
+button {
+	width: 100px;
+	height: 50px;
+}
+
+.image {
+	width: 90%;
+	height: 60%;
+	background-color: rgb(97, 97, 97);
+}
+
+.caption {
+	width: 90%;
+	background-color: rgb(97, 97, 97);
+}
+
+footer {
+}
