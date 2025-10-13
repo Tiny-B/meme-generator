@@ -3,9 +3,9 @@ const api_key = 'ff1ea94a31db4f5c851a50a7acd8c4c8';
 const api_url = `https://api.humorapi.com/memes/random?api-key=${API_KEY}`;
 
 //
-const getMemebtn = document.getElementById('memeBtn');
-const memeImage = document.getElementById('');
-const memeDescription = document.getElementById('');
+const getMemebtn = document.getElementsByClassName('memeBtn');
+const memeImage = document.getElementsByClassName('');
+const memeDescription = document.getElementsByClassName('');
 
 // random meme function
 function name() {
@@ -15,7 +15,7 @@ function name() {
 		if (!response.ok) {
 			throw new console.error(`Https error ${response.status}`);
 		}
-
+		// returns json
 		return response.json();
 	});
 }
