@@ -1,5 +1,5 @@
 // basic API call
-const api_key = '55f861b8b9964585bd324a09b10e91ca';
+const api_key = 'fdfdff';
 const api_url = `https://api.humorapi.com/memes/random?api-key=${api_key}`;
 
 //
@@ -40,7 +40,29 @@ function fetchRandomMeme() {
 			getMemebtn.disabled = false;
 		});
 }
-// checking test input -b
 getMemebtn.addEventListener('click', fetchRandomMeme);
-
 fetchRandomMeme();
+
+// gif search elements 
+const gifSearchUrl = `https://api.humorapi.com/gif/search?api-key=${api_key}`;
+
+const gifSearchInput = document.getElementById('gifSearchInput');
+const gifSearchBtn = document.getElementById('gifSearchBtn');
+const gifResultsContainer = document.getElementById('gifResults');
+
+function searchGifs() {
+	const searchTerm = gifSearchInput.value.trim();
+
+	if (!searchTerm) {
+		gifResultsContainer.innerHTML = '<p>Please enter a search term.</p>';
+		return
+	}
+
+	// Show loading message and disable button
+	gifResultsContainer.innerHTML = '<p>Searching for GIFs...</p>';
+	gifSearchBtn.disabled = true;
+
+	// need to use encodeURIComponent for spaces input
+	const url = `${gifSearchUrl}&keywords=${encodeURIComponent(searchTerm)}&number=1`; // numbers = 1 we can change it to 10 or 5. 
+
+}
