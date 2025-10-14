@@ -1,43 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta
-			name="viewport"
-			content="width=device-width, initial-scale=1.0"
-		/>
-    <link href="./styles.css" rel="stylesheet">
-		<title>Document</title>
-	</head>
-	
-	<body>
-    <header class="flex-container">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<link href="./styles.css" rel="stylesheet">
+	<title>Document</title>
+</head>
+
+<body>
+	<header class="flex-container">
 		<h1>Meme Generator</h1>
 	</header>
-  
-  <main>
-    <div class="main-container flex-container">
-      <div class="desc">
-      <p> This page is a Random Meme Generator created collaboratively by Eri, Hamsa, and Caolan. The application connects to the Humor API to fetch and display a random meme each time the user interacts with it. Our goal was to design a fun and engaging tool that demonstrates our ability to work with external APIs, handle asynchronous data fetching, and dynamically update webpage content.</p>
-    </div>
 
-    <div class="meme flex-container">
-		<div class="image flex-container">
-      	<img id="memeImage" class="memeImage" src="https://placehold.co/600x400" alt="Meme">
+	<main>
+		<div class="main-container flex-container">
+			<div class="desc">
+				<p> This page is a Random Meme Generator created collaboratively by Eri, Hamza, and Caolan. The
+					application connects to the Humor API to fetch and display a random meme each time the user
+					interacts with it. Our goal was to design a fun and engaging tool that demonstrates our ability to
+					work with external APIs, handle asynchronous data fetching, and dynamically update webpage content.
+				</p>
+			</div>
+
+			<div class="meme flex-container">
+				<div class="image flex-container">
+					<img id="memeImage" class="memeImage" src="https://placehold.co/600x400" alt="Meme">
+				</div>
+
+				<div id="memeDescription" class="caption memeDescription">
+					The caption of the meme will load here.
+				</div>
+				<button id="memeBtn" class="memeBtn" type="button">New Meme</button>
+			</div>
+
+			<div class="memeserch flex-container">
+				<h2>GIF Search</h2>
+				<div class="search-controls">
+					<input type="text" id="gifSearchInput" placeholder="Enter search term (e.g., 'cat')">
+					<button id="gifSearchBtn" type="button">Search GIF</button>
+				</div>
+				<div id="gifResults" class="gif-results flex-container">
+				</div>
+			</div>
 		</div>
 
-		<div id="memeDescription" class="caption memeDescription">
-      	The caption of the meme will load here.
-		</div>
-		<button id="memeBtn" class="memeBtn" type="button">New Meme</button>
-	</div>
-    
-  </main>
+	</main>
 
-  <footer>
-	Eri, Hamza & Caolan
-  </footer>
+	<footer>
+		Eri, Hamza & Caolan
+	</footer>
 
-  <script src="./script.js"></script>
-	</body>
+	<script src="./script.js"></script>
+</body>
+
 </html>
