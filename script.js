@@ -32,7 +32,7 @@ function fetchRandomMeme() {
 				data.description || 'No Description Available';
 		})
 		.catch(error => {
-			console.error('Error Fetching Meme');
+			error(`Error Fetching Meme #{error.}`);
 			memeDescription.textContent = 'Failed To load meme: ';
 			memeImage.style.display = 'none';
 		})
@@ -40,7 +40,7 @@ function fetchRandomMeme() {
 			getMemebtn.disabled = false;
 		});
 }
-
+// checking test input -b
 getMemebtn.addEventListener('click', fetchRandomMeme);
 
 fetchRandomMeme();
