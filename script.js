@@ -1,5 +1,4 @@
-// basic API call
-const api_key = 'fdfdff';
+const api_key = '0c1af775c6e64e7bad32895c2cf20f31';
 const api_url = `https://api.humorapi.com/memes/random?api-key=${api_key}`;
 
 //
@@ -44,7 +43,7 @@ getMemebtn.addEventListener('click', fetchRandomMeme);
 fetchRandomMeme();
 
 // gif search elements 
-const gifSearchUrl = `https://api.humorapi.com/gif/search?api-key=${api_key}`;
+const gifSearchUrl = `https://api.humorapi.com/gif/search?`;
 
 const gifSearchInput = document.getElementById('gifSearchInput');
 const gifSearchBtn = document.getElementById('gifSearchBtn');
@@ -55,14 +54,58 @@ function searchGifs() {
 
 	if (!searchTerm) {
 		gifResultsContainer.innerHTML = '<p>Please enter a search term.</p>';
-		return
+		return;
 	}
 
-	// Show loading message and disable button
 	gifResultsContainer.innerHTML = '<p>Searching for GIFs...</p>';
 	gifSearchBtn.disabled = true;
 
-	// need to use encodeURIComponent for spaces input
-	const url = `${gifSearchUrl}&keywords=${encodeURIComponent(searchTerm)}&number=1`; // numbers = 1 we can change it to 10 or 5. 
+	const url = `${gifSearchUrl}query=${encodeURIComponent(searchTerm)}&number=1&api-key=${api_key}`;
+	console.log('Final URL being sent:', url);
 
+	fetch(url)
+		.then(response => {
+			if (!response.ok) {
+				if (response.status === 401) {
+					throw new Error(`Authentication error (401). Check your 'api_key'.`);
+				}
+				throw new Error(`HTTP error! Status: ${response.status}`);
+			}
+			return response.json();
+		})
+		.then(data => {
+			console.log('GIF search response:', data);
+			gifResultsContainer.innerHTML = '';
+
+			const gifs = data.images || [];
+
+			if (gifs.length > 0) {
+				gifs.forEach(gif => {
+					const img = document.createElement('img');
+					img.src = gif.url;
+					img.alt = gif.description || 'Humor GIF';
+					img.classList.add('gif-result-item');
+					gifResultsContainer.appendChild(img);
+				});
+			} else {
+				gifResultsContainer.innerHTML = '<p>No GIFs found for that term. Try another word!</p>';
+			}
+		})
+		.catch(error => {
+			console.error('Error fetching GIFs:', error);
+			gifResultsContainer.innerHTML = `<p>Error fetching GIFs: ${error.message}. Please try again.</p>`;
+		})
+		.finally(() => {
+			gifSearchBtn.disabled = false;
+		});
 }
+
+
+gifSearchBtn.addEventListener('click', searchGifs);
+
+gifSearchInput.addEventListener('keypress', (event) => {
+	if (event.key === 'Enter') {
+		event.preventDefault();
+		gifSearchBtn.click();
+	}
+});
