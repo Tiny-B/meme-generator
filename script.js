@@ -118,11 +118,15 @@ gifSearchInput.addEventListener('keypress', event => {
 const jokeApi = 'https://official-joke-api.appspot.com/random_joke';
 
 const setup = document.getElementById('setup');
-const punchline = document.getElementById('punchline');
+const punchline = document.getElementById('punchlineText');
 const getJokeBtn = document.getElementById('getJokeBtn');
-
+const punchBtn = document.getElementById('punchline');
+const reveal = document.getElementById('punchlineReveal');
+const punchText = document.getElementById('punchlineText');
 
 function fetchJoke() {
+	reveal.style.display = 'block';
+	punchText.style.display = 'none'
 
 	setup.textContent = 'Loading...';
 	punchline.textContent = '';
@@ -155,5 +159,12 @@ function fetchJoke() {
 		});
 }
 
+punchBtn.onclick = function () {
+	reveal.style.display = 'none';
+	punchText.style.display = 'block'
+}
+
 getJokeBtn.addEventListener('click', fetchJoke);
 fetchJoke()
+
+

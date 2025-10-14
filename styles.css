@@ -139,6 +139,20 @@ button {
   padding: 20px;
 }
 
+.setup {
+  text-align: center;
+}
+
+.punchline {
+  width: 400px;
+  height: 150px;
+  font-size: xx-large;
+}
+
+.punchlineText {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .desc {
     height: 40%;
