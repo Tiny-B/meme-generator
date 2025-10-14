@@ -1,4 +1,4 @@
-const api_key = '0c1af775c6e64e7bad32895c2cf20f31';
+const api_key = '4ee9d9c7c52d466b9874bc63793f8272';
 const api_url = `https://api.humorapi.com/memes/random?api-key=${api_key}`;
 
 //
@@ -40,9 +40,9 @@ function fetchRandomMeme() {
 		});
 }
 getMemebtn.addEventListener('click', fetchRandomMeme);
-fetchRandomMeme();
+//fetchRandomMeme();
 
-// gif search elements 
+// gif search elements
 const gifSearchUrl = `https://api.humorapi.com/gif/search?`;
 
 const gifSearchInput = document.getElementById('gifSearchInput');
@@ -60,7 +60,9 @@ function searchGifs() {
 	gifResultsContainer.innerHTML = '<p>Searching for GIFs...</p>';
 	gifSearchBtn.disabled = true;
 
-	const url = `${gifSearchUrl}query=${encodeURIComponent(searchTerm)}&number=1&api-key=${api_key}`;
+	const url = `${gifSearchUrl}query=${encodeURIComponent(
+		searchTerm
+	)}&number=1&api-key=${api_key}`;
 	console.log('Final URL being sent:', url);
 
 	fetch(url)
@@ -88,7 +90,8 @@ function searchGifs() {
 					gifResultsContainer.appendChild(img);
 				});
 			} else {
-				gifResultsContainer.innerHTML = '<p>No GIFs found for that term. Try another word!</p>';
+				gifResultsContainer.innerHTML =
+					'<p>No GIFs found for that term. Try another word!</p>';
 			}
 		})
 		.catch(error => {
@@ -100,10 +103,9 @@ function searchGifs() {
 		});
 }
 
-
 gifSearchBtn.addEventListener('click', searchGifs);
 
-gifSearchInput.addEventListener('keypress', (event) => {
+gifSearchInput.addEventListener('keypress', event => {
 	if (event.key === 'Enter') {
 		event.preventDefault();
 		gifSearchBtn.click();

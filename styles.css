@@ -1,8 +1,12 @@
 :root {
   --main-gradient: linear-gradient(
 		to right,
-		rgb(255, 0, 85),
-		rgb(0, 255, 213));
+		rgb(154, 255, 225),
+		rgb(107, 188, 255));
+  --secondary-gradient: linear-gradient(
+		to right,
+		rgb(22, 22, 22),
+		rgb(80, 80, 80));
 }
 
 * {
@@ -27,7 +31,7 @@ header h1 {
 }
 
 html {
-	background-color: rgb(29, 29, 29);
+	background: var(--secondary-gradient);
 	color: white;
 }
 
@@ -36,24 +40,31 @@ main {
 }
 
 .main-container {
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  gap: 40px;
 	margin: 20px;
 	padding: 20px;
-	background-color: rgb(126, 126, 126);
 	justify-content: space-around;
   background: var(--main-gradient);
 }
 
-
-
 .desc {
-	width: 40%;
-	background-color: rgb(29, 29, 29);
-	padding: 20px;
+	width: 600px;
+	background: var(--secondary-gradient);
+	padding: 30px;
+  text-align: center;
+}
+
+.desc p {
+  margin: 10px;
+  line-height: 1.3rem;
 }
 
 .meme {
-	width: 40%;
-	background-color: rgb(29, 29, 29);
+	max-width: 600px;
+	background: var(--secondary-gradient);
 	justify-content: space-around;
 	align-items: center;
 	flex-direction: column;
@@ -72,39 +83,66 @@ button {
 }
 
 .image img {
-  width: 90%;
+  width: 600px;
+  height: auto;
+  object-fit: contain;
+}
+
+.memeDescription {
+  justify-content: center;
+  align-items: center;
+}
+
+.memeDescription p {
+  width: 80%;
 }
 
 .caption {
 	width: 90%;
+  height: 50px;
 	background-color: rgb(97, 97, 97);
   text-align: center;
 }
 
-@media (max-width: 768px) {
-  .main-container {
-    flex-direction: column;
-    justify-content: space-around;
-    align-items: center;
-    gap: 40px;
-  }
+.memeserch {
+  flex-direction: column;
+  width: 600px;
+  height: 600px;
+  background: var(--secondary-gradient);
+  align-items: center;
+  justify-content: space-around;
+}
 
+.meme {
+  width: 600px;
+  height: 600px;
+}
+
+.memeBtn {
+  width: 250px;
+  height: 35px;
+}
+
+.gif-results {
+  background-color: rgb(97, 97, 97);
+  width: 500px;
+  height: 450px;
+}
+
+@media (max-width: 768px) {
   .desc {
     height: 40%;
-    width: 80%;
-  }
-
-  .meme {
-    width: 80%;
-    height: 600px;
+    width: 600px;
   }
 }
 
 footer {
-  
+  padding-left: 20px;
+  padding-right: 20px;
+  justify-content: space-between;
+  align-items: center;
   width: 100%;
   height: 50px;
-  position: fixed;
-  bottom: 0;
-  background-color: black;
+  color: black;
+  background: var(--main-gradient);
 }
