@@ -1,38 +1,36 @@
 :root {
-  --main-gradient: linear-gradient(
-		to right,
-		rgb(154, 255, 225),
-		rgb(107, 188, 255));
-  --secondary-gradient: linear-gradient(
-		to right,
-		rgb(22, 22, 22),
-		rgb(80, 80, 80));
+  --main-gradient: linear-gradient(to right,
+      rgb(154, 255, 225),
+      rgb(107, 188, 255));
+  --secondary-gradient: linear-gradient(to right,
+      rgb(22, 22, 22),
+      rgb(80, 80, 80));
 }
 
 * {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
-	font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
 .flex-container {
-	display: flex;
+  display: flex;
 }
 
 header {
   background: var(--main-gradient);
-	justify-content: center;
+  justify-content: center;
 }
 
 header h1 {
-	width: fit-content;
+  width: fit-content;
   margin: 30px;
 }
 
 html {
-	background: var(--secondary-gradient);
-	color: white;
+  background: var(--secondary-gradient);
+  color: white;
 }
 
 main {
@@ -44,16 +42,16 @@ main {
   justify-content: space-around;
   align-items: center;
   gap: 40px;
-	margin: 20px;
-	padding: 20px;
-	justify-content: space-around;
+  margin: 20px;
+  padding: 20px;
+  justify-content: space-around;
   background: var(--main-gradient);
 }
 
 .desc {
-	width: 600px;
-	background: var(--secondary-gradient);
-	padding: 30px;
+  width: 600px;
+  background: var(--secondary-gradient);
+  padding: 30px;
   text-align: center;
 }
 
@@ -63,22 +61,22 @@ main {
 }
 
 .meme {
-	max-width: 600px;
-	background: var(--secondary-gradient);
-	justify-content: space-around;
-	align-items: center;
-	flex-direction: column;
+  max-width: 600px;
+  background: var(--secondary-gradient);
+  justify-content: space-around;
+  align-items: center;
+  flex-direction: column;
 }
 
 button {
-	width: 100px;
-	height: 50px;
+  width: 100px;
+  height: 50px;
 }
 
 .image {
-	width: 90%;
-	height: 60%;
-	background-color: rgb(97, 97, 97);
+  width: 90%;
+  height: 60%;
+  background-color: rgb(97, 97, 97);
   justify-content: center;
 }
 
@@ -98,9 +96,9 @@ button {
 }
 
 .caption {
-	width: 90%;
+  width: 90%;
   height: 50px;
-	background-color: rgb(97, 97, 97);
+  background-color: rgb(97, 97, 97);
   text-align: center;
 }
 
@@ -127,6 +125,18 @@ button {
   background-color: rgb(97, 97, 97);
   width: 500px;
   height: 450px;
+}
+
+.joke {
+  width: 600px;
+  height: 600px;
+  max-width: 600px;
+  background: var(--secondary-gradient);
+  justify-content: space-around;
+  align-items: center;
+  flex-direction: column;
+  font-size: xx-large;
+  padding: 20px;
 }
 
 @media (max-width: 768px) {

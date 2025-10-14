@@ -111,3 +111,49 @@ gifSearchInput.addEventListener('keypress', event => {
 		gifSearchBtn.click();
 	}
 });
+
+
+// dad jokes basic url
+
+const jokeApi = 'https://official-joke-api.appspot.com/random_joke';
+
+const setup = document.getElementById('setup');
+const punchline = document.getElementById('punchline');
+const getJokeBtn = document.getElementById('getJokeBtn');
+
+
+function fetchJoke() {
+
+	setup.textContent = 'Loading...';
+	punchline.textContent = '';
+	getJokeBtn.disabled = true;
+
+	fetch(jokeApi)
+		.then(response => {
+			if (!response.ok) {
+
+				throw new Error('HTTP error! Status: ' + response.status);
+			}
+
+			return response.json();
+		})
+		.then(jokeData => {
+
+			setup.textContent = jokeData.setup;
+			punchline.textContent = jokeData.punchline;
+		})
+		.catch(error => {
+
+			console.error("Failed to fetch joke:", error);
+			setup.textContent = 'Error: Failed to load joke.';
+			punchline.textContent = 'Try again.';
+		})
+		.finally(() => {
+
+			getJokeBtn.textContent = 'Get Another Joke';
+			getJokeBtn.disabled = false;
+		});
+}
+
+getJokeBtn.addEventListener('click', fetchJoke);
+fetchJoke()
