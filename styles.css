@@ -1,7 +1,7 @@
 :root {
   --main-gradient: linear-gradient(to right,
-      rgb(154, 255, 225),
-      rgb(107, 188, 255));
+      rgb(255, 174, 0),
+      rgb(139, 95, 0));
   --secondary-gradient: linear-gradient(to right,
       rgb(22, 22, 22),
       rgb(80, 80, 80));
@@ -23,13 +23,22 @@
 }
 
 header {
+  display: flex;
   background: var(--main-gradient);
-  justify-content: center;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  max-height: clamp(125px, 10vw, 175px);
+  margin-left: 20px;
 }
 
 header h1 {
   width: fit-content;
   margin: 30px;
+  font-size:clamp(15px, 5vw, 60px);
+  padding-right: 30vw;
 }
 
 html {
@@ -55,7 +64,6 @@ main {
 .desc {
   width: 600px;
   background: var(--secondary-gradient);
-  padding: 30px;
   text-align: center;
   border-radius: 10px 10px;
 }
@@ -169,11 +177,21 @@ button {
 @media (max-width: 768px) {
   .desc {
     height: 40%;
-    width: 600px;
+    width: 300px;
   }
+
+  .joke {
+    width: 300px;
+  }
+
+  .punchline {
+    width: 300px;
+  }
+
 }
 
 footer {
+  display: flex;
   padding-left: 20px;
   padding-right: 20px;
   justify-content: space-between;
