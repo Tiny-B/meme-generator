@@ -6,6 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<link href="./styles.css" rel="stylesheet">
 	<title>Document</title>
+	
 </head>
 
 <body>
@@ -28,27 +29,31 @@
 					<img id="memeImage" class="memeImage" src="https://placehold.co/600x400" alt="Meme">
 				</div>
 
-				<div id="memeDescription" class="caption memeDescription">
-					The caption of the meme will load here.
+				<div id="memeDescription" class="caption memeDescription flex-container">
+					<p>The caption of the meme will load here.</p>
 				</div>
 				<button id="memeBtn" class="memeBtn" type="button">New Meme</button>
 			</div>
 
 			<div class="memeserch flex-container">
 				<h2>GIF Search</h2>
-				<div class="search-controls">
-					<input type="text" id="gifSearchInput" placeholder="Enter search term (e.g., 'cat')">
-					<button id="gifSearchBtn" type="button">Search GIF</button>
-				</div>
+				
 				<div id="gifResults" class="gif-results flex-container">
 				</div>
+
+        <div class="search-controls">
+					<input type="text" id="gifSearchInput" placeholder="Enter search term (e.g., 'cat')">
+          <button id="gifSearchBtn" type="button">Search GIF</button>
+				</div>
+        
 			</div>
 		</div>
 
 	</main>
 
-	<footer>
-		Eri, Hamza & Caolan
+	<footer class="flex-container">
+    <p>Eri, Hamza & Caolan</p>
+		<p>Eri, Hamza & Caolan</p>
 	</footer>
 
 	<script src="./script.js"></script>
