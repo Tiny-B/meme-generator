@@ -1,5 +1,4 @@
-// basic API call
-const api_key = '55f861b8b9964585bd324a09b10e91ca';
+const api_key = '4ee9d9c7c52d466b9874bc63793f8272';
 const api_url = `https://api.humorapi.com/memes/random?api-key=${api_key}`;
 
 //
@@ -32,7 +31,7 @@ function fetchRandomMeme() {
 				data.description || 'No Description Available';
 		})
 		.catch(error => {
-			console.error('Error Fetching Meme');
+			error(`Error Fetching Meme #{error.}`);
 			memeDescription.textContent = 'Failed To load meme: ';
 			memeImage.style.display = 'none';
 		})
@@ -40,7 +39,75 @@ function fetchRandomMeme() {
 			getMemebtn.disabled = false;
 		});
 }
-
 getMemebtn.addEventListener('click', fetchRandomMeme);
+//fetchRandomMeme();
 
-fetchRandomMeme();
+// gif search elements
+const gifSearchUrl = `https://api.humorapi.com/gif/search?`;
+
+const gifSearchInput = document.getElementById('gifSearchInput');
+const gifSearchBtn = document.getElementById('gifSearchBtn');
+const gifResultsContainer = document.getElementById('gifResults');
+
+function searchGifs() {
+	const searchTerm = gifSearchInput.value.trim();
+
+	if (!searchTerm) {
+		gifResultsContainer.innerHTML = '<p>Please enter a search term.</p>';
+		return;
+	}
+
+	gifResultsContainer.innerHTML = '<p>Searching for GIFs...</p>';
+	gifSearchBtn.disabled = true;
+
+	const url = `${gifSearchUrl}query=${encodeURIComponent(
+		searchTerm
+	)}&number=1&api-key=${api_key}`;
+	console.log('Final URL being sent:', url);
+
+	fetch(url)
+		.then(response => {
+			if (!response.ok) {
+				if (response.status === 401) {
+					throw new Error(`Authentication error (401). Check your 'api_key'.`);
+				}
+				throw new Error(`HTTP error! Status: ${response.status}`);
+			}
+			return response.json();
+		})
+		.then(data => {
+			console.log('GIF search response:', data);
+			gifResultsContainer.innerHTML = '';
+
+			const gifs = data.images || [];
+
+			if (gifs.length > 0) {
+				gifs.forEach(gif => {
+					const img = document.createElement('img');
+					img.src = gif.url;
+					img.alt = gif.description || 'Humor GIF';
+					img.classList.add('gif-result-item');
+					gifResultsContainer.appendChild(img);
+				});
+			} else {
+				gifResultsContainer.innerHTML =
+					'<p>No GIFs found for that term. Try another word!</p>';
+			}
+		})
+		.catch(error => {
+			console.error('Error fetching GIFs:', error);
+			gifResultsContainer.innerHTML = `<p>Error fetching GIFs: ${error.message}. Please try again.</p>`;
+		})
+		.finally(() => {
+			gifSearchBtn.disabled = false;
+		});
+}
+
+gifSearchBtn.addEventListener('click', searchGifs);
+
+gifSearchInput.addEventListener('keypress', event => {
+	if (event.key === 'Enter') {
+		event.preventDefault();
+		gifSearchBtn.click();
+	}
+});
