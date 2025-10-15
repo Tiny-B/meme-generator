@@ -5,12 +5,14 @@
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<link href="./styles.css" rel="stylesheet">
-	<title>Document</title>
-	
+	<title></title>
+
+
 </head>
 
 <body>
-	<header class="flex-container">
+	<header>
+		<img class="logo" src="Images/logo.png" alt="logo">
 		<h1>Meme Generator</h1>
 	</header>
 
@@ -37,22 +39,34 @@
 
 			<div class="memeserch flex-container">
 				<h2>GIF Search</h2>
-				
+
 				<div id="gifResults" class="gif-results flex-container">
 				</div>
 
-        <div class="search-controls">
+				<div class="search-controls">
 					<input type="text" id="gifSearchInput" placeholder="Enter search term (e.g., 'cat')">
-          <button id="gifSearchBtn" type="button">Search GIF</button>
+					<button id="gifSearchBtn" type="button">Search GIF</button>
 				</div>
-        
+
+			</div>
+
+			<div class="joke flex-container" id="jokes">
+				<div class="setup" id="setup">
+
+				</div>
+				<button class="punchline" id="punchline" type="button">
+					<p class="punchlineText" id="punchlineText"> </p>
+					<p class="punchlineReveal" id="punchlineReveal">Click To Reveal</p>
+				</button>
+
+				<button id="getJokeBtn" class="getJokeBtn" type="button">New Joke</button>
 			</div>
 		</div>
 
 	</main>
 
-	<footer class="flex-container">
-    <p>Eri, Hamza & Caolan</p>
+	<footer>
+		<p>© 2025 Dev's Unleashed</p>
 		<p>Eri, Hamza & Caolan</p>
 	</footer>
 
