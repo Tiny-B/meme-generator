@@ -1,4 +1,4 @@
-const api_key = '4ee9d9c7c52d466b9874bc63793f8272';
+const api_key = 'a4a685f9183740a9bb304a391c4d6953';
 const api_url = `https://api.humorapi.com/memes/random?api-key=${api_key}`;
 
 //
@@ -112,7 +112,6 @@ gifSearchInput.addEventListener('keypress', event => {
 	}
 });
 
-
 // dad jokes basic url
 
 const jokeApi = 'https://official-joke-api.appspot.com/random_joke';
@@ -126,7 +125,7 @@ const punchText = document.getElementById('punchlineText');
 
 function fetchJoke() {
 	reveal.style.display = 'block';
-	punchText.style.display = 'none'
+	punchText.style.display = 'none';
 
 	setup.textContent = 'Loading...';
 	punchline.textContent = '';
@@ -135,25 +134,21 @@ function fetchJoke() {
 	fetch(jokeApi)
 		.then(response => {
 			if (!response.ok) {
-
 				throw new Error('HTTP error! Status: ' + response.status);
 			}
 
 			return response.json();
 		})
 		.then(jokeData => {
-
 			setup.textContent = jokeData.setup;
 			punchline.textContent = jokeData.punchline;
 		})
 		.catch(error => {
-
-			console.error("Failed to fetch joke:", error);
+			console.error('Failed to fetch joke:', error);
 			setup.textContent = 'Error: Failed to load joke.';
 			punchline.textContent = 'Try again.';
 		})
 		.finally(() => {
-
 			getJokeBtn.textContent = 'Get Another Joke';
 			getJokeBtn.disabled = false;
 		});
@@ -161,10 +156,8 @@ function fetchJoke() {
 
 punchBtn.onclick = function () {
 	reveal.style.display = 'none';
-	punchText.style.display = 'block'
-}
+	punchText.style.display = 'block';
+};
 
 getJokeBtn.addEventListener('click', fetchJoke);
-fetchJoke()
-
-
+fetchJoke();

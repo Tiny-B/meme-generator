@@ -138,8 +138,9 @@ button {
 
 .gif-results {
   background-color: rgb(97, 97, 97);
-  width: 500px;
-  height: 450px;
+  width: auto;
+  height: auto;
+  justify-content: center;
 }
 
 .joke {
@@ -187,8 +188,15 @@ button {
     width: 500px;
   }
 
+  
+
   .gif-results, #memeImage {
     width: 400px;
+  }
+
+  .gif-results img {
+    width: 300px;
+    height: auto;
   }
 
   .punchline {

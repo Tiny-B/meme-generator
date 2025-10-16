@@ -1,4 +1,4 @@
-# Meme Editor — README
+# Meme Generator — README
 
 Live - [https://tiny-b.github.io/meme-generator/](https://tiny-b.github.io/meme-generator/)
 
