@@ -1,7 +1,7 @@
 :root {
   --main-gradient: linear-gradient(to right,
-      rgb(255, 174, 0),
-      rgb(139, 95, 0));
+      rgb(0, 255, 221),
+      rgb(0, 139, 120));
   --secondary-gradient: linear-gradient(to right,
       rgb(22, 22, 22),
       rgb(80, 80, 80));
@@ -23,7 +23,6 @@
 }
 
 header {
-  display: flex;
   background: var(--main-gradient);
   justify-content: space-between;
   align-items: center;
@@ -32,13 +31,12 @@ header {
 .logo {
   max-height: clamp(125px, 10vw, 175px);
   margin-left: 20px;
+  filter: hue-rotate(120deg);
 }
 
 header h1 {
-  width: fit-content;
-  margin: 30px;
   font-size:clamp(15px, 5vw, 60px);
-  padding-right: 30vw;
+  margin-right: 30px;
 }
 
 html {
@@ -100,6 +98,7 @@ button {
   width: 600px;
   height: auto;
   object-fit: contain;
+  
 }
 
 .memeDescription {
@@ -146,7 +145,6 @@ button {
 .joke {
   width: 600px;
   height: 600px;
-  max-width: 600px;
   background: var(--secondary-gradient);
   justify-content: space-around;
   align-items: center;
@@ -173,14 +171,50 @@ button {
   display: none;
 }
 
+.divider {
+  width: 95%;
+  height: 5px;
+  background-color: rgb(0, 255, 149);
+}
+
 
 @media (max-width: 768px) {
   .desc {
     height: 40%;
+  }
+
+  .joke, .memeserch, .meme, .desc {
+    width: 500px;
+  }
+
+  .gif-results, #memeImage {
+    width: 400px;
+  }
+
+  .punchline {
     width: 300px;
   }
 
-  .joke {
+  header h1 {
+  display: none;
+}
+
+header {
+  justify-content: center;
+}
+}
+
+@media (max-width: 450px) {
+  .desc {
+    height: 40%;
+    width: 350px;
+  }
+
+  .joke, .memeserch, .meme {
+    width: 350px;
+  }
+
+  .gif-results, #memeImage {
     width: 300px;
   }
 
@@ -188,6 +222,13 @@ button {
     width: 300px;
   }
 
+  header h1 {
+  display: none;
+}
+
+header {
+  justify-content: center;
+}
 }
 
 footer {
